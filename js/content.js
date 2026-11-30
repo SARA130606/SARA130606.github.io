@@ -44,7 +44,7 @@ window.SITE_CONTENT = {
     title: "About me",
     intro: "Hi, I'm Sara. I'm a junior at Stony Brook University, and I'm happiest when I'm working with data.",
     paragraphs: [
-      "Math has been part of my life for as long as I can remember, but what I love most is the patterns: the number that doesn't fit, or the category that's somehow far bigger than it should be. After finishing school in Abu Dhabi, I came to Stony Brook to study Applied Math & Statistics and Information Systems. That habit of noticing things is how I caught an old job at GoodWord dropping two thirds of all contacts into one catch-all bucket, and fixing it took job-title coverage from 30% to 84%. These days I build AI pipelines and then check them, because an answer that sounds right isn't always right. I'm looking for a Summer 2027 internship in data, AI engineering or quantitative finance, and I'd love to hear from you."
+      "Math has been part of my life for as long as I can remember, but what I love most is the patterns: the number that doesn't fit, or the category that's somehow far bigger than it should be. After finishing school in Abu Dhabi, I came to Stony Brook to study Applied Math & Statistics and Information Systems. That habit of noticing things is how I caught a legacy job at GoodWord dropping two thirds of all contacts into one catch-all bucket, and fixing it took job-title coverage from 30% to 84%. These days I build data and AI pipelines and then check them, because an answer that sounds right isn't always right. This fall my teams also won a risk case competition and a hackathon track. I'm looking for a Summer 2027 internship in data, AI engineering or quantitative finance, and I'd love to hear from you."
     ],
     facts: [
       { k: "Based in", v: "Stony Brook, NY" },
@@ -87,10 +87,11 @@ window.SITE_CONTENT = {
     title: "Skills",
     intro: "The tools I reach for, sorted by the kind of problem they solve.",
     groups: [
-      { group: "AI & LLMs", items: ["Agentic system design", "Multi-agent orchestration (LangChain, LlamaIndex)", "MCP tool integration", "RAG", "LLM output evaluation", "Human-in-the-loop review", "Prompt engineering", "Guardrail design"] },
-      { group: "Programming", items: ["Python", "SQL", "Java", "R"] },
-      { group: "Data & analytics", items: ["Snowflake", "Data warehousing", "Pipeline building", "Metabase", "Tableau", "Data validation", "Excel (VBA, pivot tables)"] },
-      { group: "Quant & modeling", items: ["Statistical modeling", "Derivatives pricing (Greeks, VaR)", "Scenario analysis", "Back-testing"] }
+      { group: "Data engineering", items: ["SQL", "Snowflake", "PostgreSQL", "dbt", "SQLMesh", "Airbyte", "ETL / ELT pipelines", "Data modeling", "Data quality checks"] },
+      { group: "Statistics & experimentation", items: ["Hypothesis testing", "Chi-square tests", "Regression", "ANOVA", "Experimental design", "Power analysis"] },
+      { group: "AI & LLMs", items: ["Claude API", "Multi-agent orchestration (LangChain, LlamaIndex)", "RAG", "MCP tool integration", "LLM output evaluation", "Human-in-the-loop review", "Prompt engineering", "Guardrail design"] },
+      { group: "Programming & visualization", items: ["Python", "R", "Java", "Bash", "Metabase", "Tableau", "Excel (VBA, pivot tables)"] },
+      { group: "Quant & finance", items: ["Financial modeling", "P&L and variance analysis", "Derivatives pricing (Greeks, VaR)", "Scenario analysis", "Back-testing"] }
     ]
   },
 
@@ -101,31 +102,31 @@ window.SITE_CONTENT = {
     intro: "From a Brooklyn startup to a university finance office to an energy agency in Abu Dhabi, one question sits under all of my work: is this data telling the truth?",
     entries: [
       {
-        role: "Data Engineering Intern",
-        org: "GoodWord",
-        dates: "Jun 2026 – Present",
-        location: "DUMBO, NY",
-        summary: "GoodWord needed to know who its subscribers actually were. I built the pipeline that sorts them by role and seniority, and found out why the old one wasn't working.",
-        bullets: [
-          "Combined rule-based SQL, Snowflake queries, Crust Data enrichment and first-pass LLM labels into a single classification pipeline.",
-          "Hand-labeled several thousand profiles as a reference set, then designed a human-in-the-loop review queue so low-confidence labels get a person's eyes before anyone relies on them.",
-          "Traced a legacy job that was putting 67% of contacts into one catch-all segment. Joining an enrichment table nobody was using raised job-title coverage from 30% to 84%, at no extra data cost.",
-          "Rebuilt the Metabase dashboard with weekly reporting and a new-subscriber view for the growth team."
-        ],
-        tags: ["SQL", "Snowflake", "LLMs", "Metabase"]
-      },
-      {
         role: "Data & Audit Assistant, International Finance Relations Office",
         org: "Stony Brook University",
         dates: "Sep 2026 – Present",
         location: "Stony Brook, NY",
         summary: "Checking the math behind international student recruitment: what each agency is owed, and whether the numbers agree.",
         bullets: [
-          "Audited 500+ commission data points across 50+ recruitment agencies for Fall 2026, comparing them with the internal team's evaluations to catch discrepancies.",
-          "Applied tiered commission rules to net tuition after scholarships, screening for visa type, Title IV status and study-abroad programs.",
-          "Built funding and data verification reports in Excel that flag edge cases for a second look."
+          "Audit and reconcile 500+ commission data points across 50+ recruitment agencies before payout, comparing them with the internal team's evaluations to catch discrepancies.",
+          "Apply tiered commission rules to net tuition after scholarships, screening for visa type, Title IV status and study-abroad programs.",
+          "Build funding and data verification reports in Excel that flag exceptions for senior review."
         ],
         tags: ["Excel", "Auditing", "Finance"]
+      },
+      {
+        role: "Data Engineering Intern",
+        org: "GoodWord",
+        dates: "Jun 2026 – Sep 2026",
+        location: "DUMBO, NY",
+        summary: "GoodWord needed to know who its subscribers actually were. I found out why the old tagging job wasn't working, replaced it, and built the pipeline behind the growth team's reporting.",
+        bullets: [
+          "Root-caused a legacy daily tagging job that was filing 67% of contacts into one catch-all segment (a vague LLM prompt and loose text parsing), and replaced it with rule-based SQL in Snowflake and SQLMesh plus a human review queue for low-confidence cases.",
+          "Joined an enrichment table nobody was using to raise job-title coverage from 30% to 84% at no extra data cost, hand-labeled several thousand profiles as a reference set, and wrote a findings report marketing could act on without querying data.",
+          "Built an ELT pipeline that moves pixel-tracking events and PostgreSQL data through Airbyte into a new warehouse, with staging and mart layers modeled in dbt so analysis runs on clean, validated tables.",
+          "Rebuilt the growth team's Metabase dashboard with weekly trend metrics and a new-subscriber view, so non-technical teammates can track KPIs without writing SQL."
+        ],
+        tags: ["SQL", "Snowflake", "dbt", "Airbyte", "Metabase"]
       },
       {
         role: "AI Growth Intern",
@@ -136,16 +137,17 @@ window.SITE_CONTENT = {
         bullets: [
           "Scored an embedded lead-qualification chat on accuracy, reliability and failure modes, and wrote up the edge cases and guardrail gaps I found.",
           "Integrated MCP connectors to automate credential and AI persona management across agent workflows.",
-          "Built the timesheet and invoicing tool the intern team used."
+          "Ran structured competitive research across 10+ consulting firm websites and turned the findings into product and UX recommendations.",
+          "Built the timesheet and invoicing tool used by all 7 interns."
         ],
         tags: ["LLM evaluation", "MCP", "Agents"]
       },
       {
         role: "Office Assistant",
         org: "Stony Brook University",
-        dates: "Jun 2025 – Present",
+        dates: "Jun 2025 – Jun 2026",
         location: "Stony Brook, NY",
-        summary: "Reporting, finance and automation work that keeps a university office running smoothly.",
+        summary: "Reporting, finance and automation work that kept a university office running smoothly.",
         bullets: [
           "Piloted an AI-assisted résumé review process that matches candidate profiles to role requirements.",
           "Automated monthly reporting in Excel with pivot tables, VLOOKUP and macros, cutting revision time by 20%.",
@@ -153,6 +155,18 @@ window.SITE_CONTENT = {
           "Migrated and validated 200+ records into a central database."
         ],
         tags: ["Excel", "Automation"]
+      },
+      {
+        role: "Technical Volunteer",
+        org: "FWFN Women in Finance New York Network",
+        dates: "Feb 2025 – Apr 2025",
+        location: "Stony Brook, NY",
+        summary: "Using data to help a women-in-finance network understand its members and win funding.",
+        bullets: [
+          "Analyzed member engagement trends with statistical and research methods to inform the network's strategy.",
+          "Drafted data-backed grant proposals that contributed to successful funding."
+        ],
+        tags: ["Statistics", "Research"]
       },
       {
         role: "Student Assistant",
@@ -190,6 +204,33 @@ window.SITE_CONTENT = {
     intro: "Things I've built with LLMs, data and statistics, and the question behind each one.",
     entries: [
       {
+        title: "Sign-Language Desk Companion",
+        year: "2026",
+        role: "SBUHacks 2026 · Winner, ElevenLabs Track (1st of 60 teams)",
+        summary: "Can a little desk robot understand sign language? My team built a computer-vision companion on a Raspberry Pi in 36 hours. I built its sign-language reader, which matches live hand landmarks to stored examples in real time with dynamic time warping.",
+        stack: ["Python", "MediaPipe", "Claude API", "Raspberry Pi"],
+        links: [{ label: "Source", url: "[link]" }],
+        image: ""
+      },
+      {
+        title: "Ransomware Loss Model",
+        year: "2026",
+        role: "Risk Management & Insurance Case Challenge · 1st Place",
+        summary: "Should a $1.8B logistics firm pay a $7.2M ransomware demand? Our four-person team built the loss model and break-even analysis, designed a seven-metric risk dashboard, and argued against paying in a 15-minute pitch to industry judges.",
+        stack: ["Financial modeling", "Risk analysis", "Excel"],
+        links: [],
+        image: ""
+      },
+      {
+        title: "Benford's Law & the Nifty-50",
+        year: "",
+        role: "Published research",
+        summary: "In many real-world datasets, about 30% of numbers start with a 1. I tested 13,800+ daily NSE price observations against that pattern, known as Benford's Law, with a chi-square goodness-of-fit test. The index deviated sharply (χ² = 1422) while its constituents conformed, and I replicated the result on a second data source to rule out source error.",
+        stack: ["Statistics", "Chi-square tests", "R", "Fraud detection"],
+        links: [{ label: "Paper", url: "[link]" }],
+        image: ""
+      },
+      {
         title: "Multi-Agent Financial Planning Assistant",
         year: "",
         role: "LangChain · LlamaIndex · RAG",
@@ -217,12 +258,12 @@ window.SITE_CONTENT = {
         image: ""
       },
       {
-        title: "Benford's Law & the Nifty-50",
+        title: "Blockchain Real Estate Tokenization",
         year: "",
-        role: "Published research",
-        summary: "In many real-world datasets, about 30% of numbers start with a 1. This paper tests whether Nifty-50 stock data follows that pattern, known as Benford's Law, and what it could mean for fraud detection when it doesn't.",
-        stack: ["Statistics", "R", "Fraud detection"],
-        links: [{ label: "Paper", url: "[link]" }],
+        role: "Smart contracts",
+        summary: "What if you could own a slice of a building? This app uses smart contracts to tokenize real estate, allowing fractional ownership with transparent, automatic settlement.",
+        stack: ["Blockchain", "Smart contracts"],
+        links: [{ label: "Source", url: "[link]" }],
         image: ""
       },
       {
@@ -231,7 +272,7 @@ window.SITE_CONTENT = {
         role: "Design · front end",
         summary: "This site. A late-night Seoul vending machine where every snack opens a different part of my portfolio, built in plain HTML, CSS and JavaScript with a hand-written physics loop and synthesized sound.",
         stack: ["HTML", "CSS", "JavaScript", "Web Audio"],
-        links: [{ label: "Source", url: "[link to the GitHub repository]" }],
+        links: [{ label: "Source", url: "https://github.com/SARA130606/SARA130606.github.io" }],
         image: ""
       }
     ]
@@ -246,7 +287,7 @@ window.SITE_CONTENT = {
       { role: "Founder", org: "FinTech VIP, Stony Brook University", dates: "Present",
         summary: "Building a FinTech research and development course at Stony Brook from the ground up: getting faculty on board, shaping what it covers, and enrolling the first students." },
       { role: "Teaching Assistant, AMS 310", org: "Stony Brook University", dates: "Present",
-        summary: "Grading assignments and leading tutoring sessions for Survey of Probability and Statistics, and helping students get comfortable with the core ideas." },
+        summary: "Grading and leading weekly tutoring sessions for Survey of Probability and Statistics, a 100-student course, and helping students get comfortable with the core ideas." },
       { role: "Student Intern", org: "COP28, Abu Dhabi", dates: "2023",
         summary: "Scheduled 20+ delegate sessions at the UN climate conference, ran on-site logistics, and coordinated speaker travel and stakeholder communications." },
       { role: "Head of Environmental Committee", org: "Cranleigh Abu Dhabi", dates: "High school",
@@ -260,9 +301,11 @@ window.SITE_CONTENT = {
   honors: {
     label: { name: "Honor Stix", price: "₩1,700", short: "Honors" },
     title: "Honors & research",
-    intro: "Scholarships, scores and a published paper.",
+    intro: "Competition wins, scholarships and a published paper.",
     entries: [
-      { name: "Published research: Benford's Law & the Nifty-50", note: "Tested whether Nifty-50 stock data follows Benford's Law, and what the deviations could mean for fraud detection." },
+      { name: "1st Place, Risk Management & Insurance Case Challenge", note: "SBU College of Business, October 2026" },
+      { name: "Winner, ElevenLabs Track, SBUHacks 2026", note: "1st of 60 teams, October 2026" },
+      { name: "Published research: Benford's Law & the Nifty-50", note: "Tested 13,800+ daily Nifty-50 price observations against Benford's Law, and what the deviations could mean for fraud detection." },
       { name: "George C. Warner Scholarship", note: "Stony Brook University" },
       { name: "Global Scholarship", note: "Stony Brook University" },
       { name: "Dean's List", note: "Every semester, 2024 – present" },
